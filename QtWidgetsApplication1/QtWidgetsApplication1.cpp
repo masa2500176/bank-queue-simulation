@@ -44,7 +44,7 @@ const char* getServiceName(int i)
     return services[i];
 }
 
-// Service duration
+// Service durations 
 int getServiceMinutes(int i)
 {
     int minutes[] = { 5, 3, 7, 10 };
