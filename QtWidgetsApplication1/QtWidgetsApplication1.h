@@ -85,7 +85,7 @@ private:
     void logServed(const Customer& c) const;
 
     Ui::QtWidgetsApplication1Class ui;
-
+    
     // Queue and tellers
     Queue<Customer> line;
     Teller tellers[3];
