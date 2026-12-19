@@ -36,7 +36,7 @@ public:
         return mySize;
     }
     // Add a customer by priority (smaller number first)
-    void enqueue(const QueueElement& value, int priority = 0)
+    void enqueue(const QueueElement& value, int priority)
     {
         Node* newptr = new Node(value, priority);
         // Queue is empty
