@@ -8,20 +8,20 @@ template <typename QueueElement>
 class Queue
 {
 public:
-// Start with an empty queue
+   // Start with an empty queue
     Queue()
     {
         myFront = nullptr;
         myBack = nullptr;
         mySize = 0;
     }
-  // Delete all nodes to free memory
+    // Delete all nodes to free memory
     ~Queue()
     {
         while (!empty())
             dequeue();
     }
-// Prevent copying the queue
+    // Prevent copying the queue
     Queue(const Queue&) = delete;
     Queue& operator=(const Queue&) = delete;
 
@@ -35,28 +35,28 @@ public:
     {
         return mySize;
     }
-// Add a customer by priority (smaller number first)
+    // Add a customer by priority (smaller number first)
     void enqueue(const QueueElement& value, int priority = 0)
     {
         Node* newptr = new Node(value, priority);
-// Queue is empty
+        // Queue is empty
         if (empty())
         {
             myFront = myBack = newptr;
         }
- // Add at the end
+         // Add at the end
         else if (priority >= myBack->priority)
         {
             myBack->next = newptr;
             myBack = newptr;
         }
-// Add at the front
+       // Add at the front
         else if (priority < myFront->priority)
         {
             newptr->next = myFront;
             myFront = newptr;
         }
-// Add in the middle
+       // Add in the middle
         else
         {
             Node* pred = myFront;
@@ -70,7 +70,7 @@ public:
 
         mySize++;
     }
-// Get the first customer without removing
+   // Get the first customer without removing
     QueueElement front() const
     {
         if (empty())
@@ -78,7 +78,7 @@ public:
 
         return myFront->data;
     }
-// Remove the first customer
+   // Remove the first customer
     void dequeue()
     {
         if (empty())
@@ -88,13 +88,13 @@ public:
         myFront = myFront->next;
 
         delete temp;
-// Queue became empty
+        // Queue became empty
         if (myFront == nullptr)
             myBack = nullptr;
 
         mySize--;
     }
-// Print the queue from front to back
+    // Print the queue from front to back
     void display(ostream& out) const
     {
         Node* current = myFront;
@@ -116,7 +116,7 @@ public:
     }
 
 private:
-// Customer data, priority and next node
+    // Customer data, priority and next node
     struct Node
     {
         QueueElement data;
