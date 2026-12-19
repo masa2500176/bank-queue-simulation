@@ -1,0 +1,10 @@
+.vs/
+x64/
+Debug/
+Release/
+*.user
+*.exe
+*.pdb
+bank_state.txt
+bank_state_damaged.txt
+served_customers.txt
