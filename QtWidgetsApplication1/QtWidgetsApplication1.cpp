@@ -131,7 +131,8 @@ static bool customerFromText(
     return true;
 }
 
-// Constructor
+
+// PERSON 5: Constructor and timer initialization
 QtWidgetsApplication1::QtWidgetsApplication1(QWidget* parent)
     : QMainWindow(parent)
 {
@@ -141,15 +142,20 @@ QtWidgetsApplication1::QtWidgetsApplication1(QWidget* parent)
 
     buildGui();
 
+    // Create the simulation timer
     timer = new QTimer(this);
 
+    // Connect timer to simulation function
     connect(timer, &QTimer::timeout,
         this, &QtWidgetsApplication1::onNextMinute);
 
+    // Load previously saved simulation
     loadState();
 
+    // Update the GUI
     refresh();
 }
+
 
 // Build the GUI
 void QtWidgetsApplication1::buildGui()
@@ -527,7 +533,8 @@ void QtWidgetsApplication1::onNextMinute()
     refresh();
 }
 
-// Start / Stop button
+
+// PERSON 5: Start and stop simulation
 void QtWidgetsApplication1::onStartStop()
 {
     if (timer->isActive())
@@ -536,33 +543,42 @@ void QtWidgetsApplication1::onStartStop()
     }
     else
     {
+        // One simulation minute every real second
         timer->start(1000);
     }
 }
 
-// Reset button
+
+
+// PERSON 5: Reset simulation
 void QtWidgetsApplication1::onReset()
 {
+    // Stop timer
     timer->stop();
 
+    // Clear waiting customers
     while (!line.empty())
     {
         line.dequeue();
     }
 
+    // Reset all tellers
     for (int i = 0; i < 3; i++)
     {
         tellers[i] = Teller();
     }
 
+    // Reset simulation information
     minute = 0;
     nextTicket = 1;
     served = 0;
     started = 0;
     totalWait = 0;
 
+    // Update GUI
     refresh();
 }
+
 
 // Refresh GUI
 void QtWidgetsApplication1::refresh()
@@ -572,7 +588,17 @@ void QtWidgetsApplication1::refresh()
         + " minutes"
     );
 
-    // Update tellers
+
+// PERSON 5: Refresh GUI and statistics
+void QtWidgetsApplication1::refresh()
+{
+    // Update simulation time
+    timeLabel->setText(
+        "Time: " + QString::number(minute)
+        + " minutes"
+    );
+
+    // Update teller information
     for (int i = 0; i < 3; i++)
     {
         if (tellers[i].busy)
@@ -580,17 +606,13 @@ void QtWidgetsApplication1::refresh()
             QString info =
                 "Teller " + QString::number(i + 1)
                 + ": Serving Ticket "
-                + QString::number(
-                    tellers[i].current.ticket
-                )
+                + QString::number(tellers[i].current.ticket)
                 + " - "
                 + QString::fromStdString(
                     tellers[i].current.name
                 )
                 + " | Remaining: "
-                + QString::number(
-                    tellers[i].remaining
-                )
+                + QString::number(tellers[i].remaining)
                 + " minutes";
 
             counterLabel[i]->setText(info);
@@ -603,6 +625,36 @@ void QtWidgetsApplication1::refresh()
             );
         }
     }
+
+    // Update waiting queue
+    ostringstream output;
+    line.display(output);
+
+    queueView->setPlainText(
+        QString::fromStdString(output.str())
+    );
+
+    // Update statistics
+    QString stats =
+        "Waiting Customers: "
+        + QString::number(line.size())
+        + " | Served Customers: "
+        + QString::number(served);
+
+    // Calculate average waiting time
+    if (started > 0)
+    {
+        stats += " | Average Waiting Time: "
+            + QString::number(
+                static_cast<double>(totalWait) / started,
+                'f',
+                1
+            )
+            + " minutes";
+    }
+
+    statsLabel->setText(stats);
+}
 
     // Update waiting queue
     ostringstream output;
@@ -817,12 +869,14 @@ void QtWidgetsApplication1::logServed(
         << '\n';
 }
 
-// Save before closing
-void QtWidgetsApplication1::closeEvent(
-    QCloseEvent* event)
+
+// PERSON 5: Save simulation before closing
+void QtWidgetsApplication1::closeEvent(QCloseEvent* event)
 {
+    // Stop simulation timer
     timer->stop();
 
+    // Save current simulation state
     if (!saveState())
     {
         QMessageBox::warning(
@@ -834,3 +888,4 @@ void QtWidgetsApplication1::closeEvent(
 
     event->accept();
 }
+
