@@ -157,7 +157,7 @@ QtWidgetsApplication1::QtWidgetsApplication1(QWidget* parent)
 }
 
 
-// Build the GUI
+// Person 1: Improve GUI design and layout.
 void QtWidgetsApplication1::buildGui()
 {
     QWidget* central = new QWidget(this);
