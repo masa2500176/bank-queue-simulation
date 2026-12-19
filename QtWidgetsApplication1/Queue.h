@@ -8,7 +8,12 @@ template <typename QueueElement>
 class Queue
 {
 public:
-    Queue() : myFront(nullptr), myBack(nullptr), mySize(0) {}
+    Queue()
+    {
+        myFront = nullptr;
+        myBack = nullptr;
+        mySize = 0;
+    }
 
     ~Queue()
     {
@@ -96,7 +101,7 @@ public:
         }
     }
 
-    // Visit every customer from front to back
+ 
     template <typename Action>
     void forEach(Action action) const
     {
@@ -112,7 +117,10 @@ private:
         Node* next;
 
         Node(const QueueElement& d, int p)
-            : data(d), priority(p), next(nullptr) {
+        {
+            data = d;
+            priority = p;
+            next = nullptr;
         }
     };
 
