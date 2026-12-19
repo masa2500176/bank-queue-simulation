@@ -26,7 +26,7 @@ struct Customer
     int ticket = 0;
     string name;
     int service = 0;
-    int segment = 4;
+    int segment = 4; // standard 
     int arrival = 0;
     bool vip = false;
 };
@@ -34,18 +34,24 @@ struct Customer
 // Display customer information
 inline ostream& operator<<(ostream& out, const Customer& c)
 {
-    return out << "Ticket " << c.ticket << " | "
+    out << "Ticket " << c.ticket << " | "
         << c.name << " | "
         << getServiceName(c.service) << " | "
-        << getSegmentName(c.segment)
-        << (c.vip ? " | VIP" : "");
+        << getSegmentName(c.segment);
+
+    if (c.vip)
+    {
+        out << " | VIP";
+    }
+
+    return out;
 }
 
 // Teller information
 struct Teller
 {
     bool busy = false;
-    Customer current;
+    Customer current; // copy of customer served
     int remaining = 0;
 };
 
