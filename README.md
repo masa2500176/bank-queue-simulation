@@ -29,13 +29,7 @@ A Qt desktop application (C++) that simulates how a bank branch serves its custo
 
 **Priority rule:** a VIP customer's priority is the segment number (1 is served first). Customers who are not VIP all have priority 5. Customers with the same priority are served in the order they arrived.
 
-## Use case scenario
 
-**Who uses it.** The branch manager and the reception employee of a busy bank branch. The reception employee issues tickets to customers as they walk in. The manager uses the screen to see how long people are waiting and how the tellers are doing.
-
-**Where and when.** A bank branch with three open teller windows, on a busy morning such as the first days of the month, when salaries are paid and many customers come in for deposits, withdrawals and transfers.
-
-**The problem without the system.** Customers stand in one informal line. People do not know how long they will wait, and arguments start about who came first. VIP customers (such as Private banking clients) have to be found and moved to the front by hand, which is slow and unfair to everyone else. Tellers finish a customer and wait for the next one to walk up. The manager has no record of how many customers were served or how long they waited.
 
 **How the project solves it, step by step**
 1. The employee opens the application. If the branch was open earlier, the previous state is loaded from `bank_state.txt`, so the queue and the tellers are exactly as they were.
