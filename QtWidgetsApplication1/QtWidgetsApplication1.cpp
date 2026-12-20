@@ -71,16 +71,18 @@ const char* getSegmentName(int k)
     return segments[k - 1];
 }
 
-// File location
+// Person 4: File Handling and Data Persistence
 static QString dataPath(const QString& fileName)
 {
     return QCoreApplication::applicationDirPath()
         + "/" + fileName;
+// this function determines the file path used to store the saved simulation data.
 }
 
-// Convert customer information to text
+// Person 4: File Handling and Data Persistence
 static QString customerToText(const Customer& c)
 {
+// This function converts customer information into text format so it can be saved to a file.
     QStringList fields;
 
     fields << QString::number(c.ticket)
@@ -93,8 +95,9 @@ static QString customerToText(const Customer& c)
     return fields.join('\t');
 }
 
-// Read customer information from text
+// Person 4: File Handling and Data Persistence
 static bool customerFromText(
+// This function reads customer information from text and converts it back into customer data.
     const QStringList& fields,
     int first,
     Customer& c)
@@ -685,10 +688,11 @@ void QtWidgetsApplication1::refresh()
 
     statsLabel->setText(stats);
 }
-
+// Person 4: File Handling and Data Persistence
 // Save simulation
 bool QtWidgetsApplication1::saveState() const
 {
+// This function saves the current simulation state,including customer queues, tellers, and statistics.
     QSaveFile file(dataPath("bank_state.txt"));
 
     if (!file.open(
@@ -733,6 +737,7 @@ bool QtWidgetsApplication1::saveState() const
 // Load saved simulation
 void QtWidgetsApplication1::loadState()
 {
+// This function loads previously saved simulation data and restores the simulation state.
     QFile file(dataPath("bank_state.txt"));
 
     if (!file.exists())
@@ -843,10 +848,10 @@ void QtWidgetsApplication1::loadState()
     }
 }
 
-// Save served customer history
 void QtWidgetsApplication1::logServed(
     const Customer& c) const
 {
+// This function records information about served customers in a text file for future reference.
     QFile file(dataPath("served_customers.txt"));
 
     if (!file.open(
