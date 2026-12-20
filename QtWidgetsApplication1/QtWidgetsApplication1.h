@@ -93,7 +93,7 @@ private:
     Ui::QtWidgetsApplication1Class ui;
     
     // Queue and tellers
-    Queue<Customer> line;
+    Queue<Customer> line; //template
     Teller tellers[3];
 
     // Simulation information
